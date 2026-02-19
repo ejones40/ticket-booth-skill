@@ -13,6 +13,58 @@ A meta-skill for Claude Code that provides a single entry point for ticket, issu
 | Linear | `linear` CLI | Yes | No — routes to linked code provider |
 | Plane | MCP server | Yes | No — routes to linked code provider |
 
+## Installation
+
+### Install the Skill
+
+Clone this repo into your Claude Code skills directory:
+
+```bash
+git clone https://github.com/mtallentb/ticket-booth-skill.git ~/.claude/skills/ticket-booth
+```
+
+Or add it as a skill reference in your project's `.claude/settings.json`.
+
+### Install Provider CLIs
+
+Install the CLI for each provider you plan to use:
+
+| Provider | Install | Auth Setup |
+|---|---|---|
+| Azure DevOps | `brew install azure-cli && az extension add --name azure-devops` | `az login` |
+| GitHub | `brew install gh` | `gh auth login` |
+| GitLab | `brew install glab` | `glab auth login` |
+| Jira | `brew install ankitpokhrel/jira-cli/jira-cli` | `jira init` |
+| Linear | `brew install linear` or `npm install -g @linear/cli` | `linear auth` |
+| Plane | No CLI — configure MCP server (see below) | API key in MCP config |
+
+**Linux/Windows alternatives:**
+
+- **GitHub**: `sudo apt install gh` / `winget install GitHub.cli`
+- **GitLab**: Download from [GitLab CLI releases](https://gitlab.com/gitlab-org/cli/-/releases) / `winget install GLab.GLab`
+- **Azure DevOps**: `curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash` / `winget install Microsoft.AzureCLI`
+- **Jira**: Download from [jira-cli releases](https://github.com/ankitpokhrel/jira-cli/releases) / `scoop install jira-cli`
+- **Linear**: `npm install -g @linear/cli` (all platforms)
+
+### Configure Plane MCP Server (Optional)
+
+Plane requires an MCP server instead of a CLI. Add this to your `.claude/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "plane": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/plane-mcp-server"],
+      "env": {
+        "PLANE_API_KEY": "your-api-key",
+        "PLANE_BASE_URL": "https://app.plane.so"
+      }
+    }
+  }
+}
+```
+
 ## How It Works
 
 Ticket Booth operates in three stages: **detect**, **route**, and **execute**.
