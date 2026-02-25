@@ -5,7 +5,11 @@
 **Install check**: `jira --version`
 **Auth check**: `jira me`
 **Install instructions**:
-- macOS: `brew install ankitpokhrel/jira-cli/jira-cli`
+- macOS:
+  ```bash
+  brew tap ankitpokhrel/jira-cli
+  brew install jira-cli
+  ```
 - Linux: Download from https://github.com/ankitpokhrel/jira-cli/releases
 - Windows: `scoop install jira-cli`
 
