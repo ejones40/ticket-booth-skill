@@ -1,4 +1,5 @@
 ---
+name: ticket-booth
 description: "Multi-provider ticket and PR management — routes to Azure DevOps, GitHub, GitLab, or Jira"
 ---
 
